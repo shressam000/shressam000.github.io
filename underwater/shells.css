@@ -1,0 +1,113 @@
+#surface{position:relative;min-height:100svh;padding:0;justify-content:center;align-items:end}
+.cast{pointer-events:auto;position:fixed;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));padding:18px;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #00244c)}
+.cast svg{animation:bob 2s infinite}
+header,footer{transition:opacity .32s}
+.afloat header:not(:focus-within),.afloat #homeTime{visibility:hidden;opacity:0}
+.afloat footer{background:none;justify-content:flex-end}
+.afloat .controls{margin-left:auto;opacity:.55}
+.afloat .controls:is(:hover,:focus-within){opacity:1}
+#intro .copy{width:50%}
+#intro h2{font-size:min(5.75vw,10svh);letter-spacing:-.047em}
+.relic{width:min(36vw,59svh);display:block;pointer-events:auto;transition:opacity .35s,scale .35s;opacity:0}
+.discovery.right .relic{order:-1;margin-right:auto}
+.surfaced .relic,.relic:focus-visible{opacity:1}
+.oyster{position:relative;display:block;width:100%;aspect-ratio:4/3;filter:drop-shadow(0 15px 10px #0316355e);perspective:850px}
+/* Two independent valves share one painted texture. */
+.oyster .lid,.oyster .bowl{position:absolute;display:block;left:0;width:100%;background-image:url('/underwater/assets/nacre.webp');background-repeat:no-repeat;filter:var(--tint);pointer-events:none}
+.oyster .lid{bottom:26%;height:85%;background-size:100% 158%;background-position:center top;transform-origin:center bottom}
+.oyster .bowl{bottom:-2%;height:38%;background-size:100% 343%;background-position:center bottom}
+#city-watch .lid,.role:last-child .bowl{scale:-1 1}
+#zara .lid{rotate:3deg}
+.role .lid{height:78%}
+.oyster:before{content:'';position:absolute;inset:12% 3% 2%;background:radial-gradient(ellipse,var(--rim),transparent 68%);opacity:.24}
+.lid{transform:rotateX(81deg);transition:transform .75s cubic-bezier(.21,.8,.24,1.12)}
+.gem{position:absolute;left:17%;width:66%;bottom:29%;aspect-ratio:1.44;border:4px solid var(--rim);border-radius:6%;overflow:hidden;background:white;box-shadow:0 7px 12px #10153455;opacity:0;transform:translateY(40%) scale(.1);transform-origin:center bottom;transition:transform .55s cubic-bezier(.2,.94,.25,1.22) .18s,opacity .24s .2s}
+.gem img,.gem iframe{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gem iframe{width:1440px;height:1000px;transform-origin:0 0}
+.role button[aria-expanded=false] .lid{transform:rotateX(52deg)}
+.surfaced .relic .lid,.relic:focus .lid,.surfaced button[aria-expanded=true] .lid,.role button:hover .lid,.role button:focus-visible .lid{transform:rotateX(0)}
+.surfaced .relic .gem,.relic:focus .gem,.surfaced button[aria-expanded=true] .gem,.role button:hover .gem,.role button:focus-visible .gem{opacity:1;transform:none}
+.relic:hover .gem,.relic:focus-visible .gem{transform:translateY(-7%) scale(1.12);transition-delay:0s}
+.relic:hover{scale:1.04}
+#zara .oyster{rotate:4deg}
+#city-watch .oyster{rotate:-5deg}
+#experience .role{border:none;padding:0}
+#experience .role button{grid-template-columns:clamp(102px,11vw,190px) 1fr 24px;gap:0 1em}
+#experience .role button:after{grid-row:1/4;grid-column:3}
+#experience .role button>span:not(.oyster){grid-area:1/2;align-self:end}
+#experience .role small{grid-area:2/2}
+#experience .role .dates{grid-area:3/2;align-self:start;justify-self:start}
+.role .oyster{grid-area:1/1/4/2}
+.role .gem{border:none;width:39%;aspect-ratio:1;left:30.5%;border-radius:50%;color:var(--ink);background:radial-gradient(circle at 34% 23%,white 9%,#fffae1 39%,var(--rim) 88%)}
+.role .gem svg{width:100%;height:100%;padding:11%}
+#experience .role p{padding-left:1em;border-left:3px solid #81f1bd;margin:.6em 0 1em}
+#experience #java{border-color:#ffc46a}
+#experience h2{margin-bottom:.25em}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ #intro .copy{width:100%}
+ #intro h2{font-size:min(12.4vw,7.6svh)}
+ .discovery{position:relative;padding-bottom:47svh}
+ .discovery .relic{position:absolute;bottom:14svh;width:min(62vw,40svh);right:12vw}
+ .discovery.right .relic{left:12vw;right:auto}
+ #experience .role button{grid-template-columns:24vw 1fr 1em;gap:.15em .5em}
+ #experience .role p{font-size:1rem}
+ #experience .role small{font-size:.875rem}
+ #experience .role{padding:.35em 0}
+ #experience .role button>span:not(.oyster){font-size:1.14em}
+}
+/* Let the preview rise beyond the lip while keeping the shell's ribs visible. */
+.discovery .relic{width:min(42vw,69svh);flex-shrink:0}
+.discovery .gem{left:9%;width:82%;bottom:26%;border-radius:2.5%;border-width:2px}
+.discovery .relic:is(:hover,:focus-visible) .gem{transform:translateY(-5%) scale(1.1)}
+.discovery .lid{transform-origin:50% 70%}
+.discovery.surfaced .lid,.discovery .relic:focus .lid{transform:scaleY(1.12)}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ .discovery .relic,.discovery.right .relic{width:min(84vw,46svh);left:50%;right:auto;translate:-50% 0;bottom:12svh}
+ .discovery{padding-bottom:51svh}
+ .discovery .gem{width:85%;left:7.5%}
+}
+@media(max-height:650px){.discovery.surfaced .lid,.discovery .relic:focus .lid{transform:scaleY(1.01)}}
+#experience .role + .role{margin-top:1em}
+
+/* The bottom valve rests in the moss. Keep the ledge still as the lid opens. */
+.relic{position:relative;isolation:isolate}
+.relic:hover{scale:1}
+.relic::before,.role .oyster::after{
+ content:'';position:absolute;pointer-events:none;z-index:-1;
+ background:url('/underwater/assets/shelf.webp') center/100% 100% no-repeat;
+ mask-image:linear-gradient(#000 81%,transparent);
+}
+.relic::before{
+ left:50%;translate:-50% 0;width:max(172%,63vw);
+ height:max(122%,65svh);top:calc(97% - max(54%,28.8svh));
+}
+#city-watch .relic::before{scale:-1 1;filter:hue-rotate(28deg)}
+#zara .relic::before{filter:hue-rotate(-17deg) brightness(.87)}
+.oyster::before{
+ inset:89% 7% -5%;opacity:.78;
+ background:radial-gradient(ellipse,#06222e 0%,#04232fb0 43%,transparent 71%);
+}
+.role .oyster{isolation:isolate}
+.role .oyster::after{left:-23%;width:146%;height:78%;top:63%;mask-image:linear-gradient(#000 58%,transparent 94%)}
+.role:last-child .oyster::after{scale:-1 1;filter:hue-rotate(-31deg)}
+#experience .role + .role{margin-top:1.42em}
+#experience .role button{column-gap:clamp(1.2rem,3vw,4rem)}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ .discovery .relic::before{width:max(148%,113vw);height:88%;top:59%}
+ #experience .role button{column-gap:1.18rem}
+}
+#experience .role p{margin-top:clamp(26px,3.6vw,60px);position:relative}
+#treasure{z-index:3}
+#city-watch .copy{position:relative;z-index:1;padding-left:1.2vw}
+#city-watch .relic::before{translate:-55% 0}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ #experience .role p{margin-top:7vw}
+ #city-watch .relic::before{translate:-50% 0}
+ #city-watch .copy{padding-left:0}
+}
+
+.cast{transition:opacity .15s}
+.cast.submerged:not(:focus-visible){opacity:0;pointer-events:none}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ #experience .role button{grid-template-columns:22vw 1fr 1em;column-gap:clamp(14px,4vw,25px)}
+}
