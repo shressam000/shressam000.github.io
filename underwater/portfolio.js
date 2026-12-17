@@ -77,7 +77,7 @@ let flipped=false;
 $('#postcard').onclick=()=>{
  const turn=()=>{
  flipped=!flipped;
- $('#postcard img').src=flipped?'/underwater/assets/dusk.webp':'/underwater/assets/studio.webp';
+ $('#postcard img').src=flipped?'/underwater/assets/dusk.webp?v=154abdf0e8':'/underwater/assets/studio.webp?v=4780ae9f18';
  $('#postcard img').alt=flipped?'Samyak overlooking the bay beneath a ringed planet.':'A sketchbook, a toy plane and coffee by an open window overlooking Seattle at dusk.';
  $('figcaption').textContent=flipped?'Under the stars':'Seattle, Washington';
 
