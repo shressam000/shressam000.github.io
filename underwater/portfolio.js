@@ -78,8 +78,8 @@ $('#postcard').onclick=()=>{
  const turn=()=>{
  flipped=!flipped;
  $('#postcard img').src=flipped?'/underwater/assets/dusk.webp':'/underwater/assets/studio.webp';
- $('#postcard img').alt=flipped?'Samyak and Toph under the stars':'Toph looking out a Seattle window';
- $('figcaption').textContent=flipped?'Samyak & Toph under the stars':'Toph in Seattle, Washington';
+ $('#postcard img').alt=flipped?'Samyak overlooking the bay beneath a ringed planet.':'A sketchbook, a toy plane and coffee by an open window overlooking Seattle at dusk.';
+ $('figcaption').textContent=flipped?'Under the stars':'Seattle, Washington';
 
  };
  if(paused)return turn();

@@ -120,10 +120,107 @@ let w=1,h=1,night=[],flies=[],meteors=[],dust=[],frame,paused=reduced.matches;
 let nearHero=true,elapsed=0,lastTime=0,shootAt=1400;
 let heightRatio=.65;
 const random=Math.random;
+let scene=null,breezeTarget=0,breezeNow=0;
+// Two lines of hand-plotted stars. Each stroke connects its own waypoints,
+// so there are no extra lines across the counters, punctuation or word spaces.
+function starLettering(title) {
+ const canvas = title.querySelector('canvas');
+ const g = canvas.getContext('2d');
+ if(!g)return ()=>{};
+ const strokes = [
+  // Hi,
+  [[29,23],[24,57],[18,93]], [[81,17],[75,53],[71,87]], [[24,57],[75,53]],
+  [[111,45],[105,84],[116,81]], [[115,19]],
+  [[142,79],[139,91],[130,101]],
+  // I’m
+  [[190,25],[216,21],[241,18]], [[216,21],[208,83]], [[182,87],[208,83],[230,79]],
+  [[264,14],[261,25],[253,35]],
+  [[288,42],[281,82]], [[285,61],[301,44],[315,41],[321,51],[315,80]],
+  [[320,57],[337,41],[351,39],[357,50],[354,76],[363,80]],
+  // S
+  [[110,149],[98,129],[68,123],[36,135],[28,157],[43,173],[84,188],[98,205],[86,228],[54,239],[25,235],[14,217]],
+  // a
+  [[188,176],[169,160],[146,165],[127,189],[124,215],[138,231],[161,225],[185,201]],
+  [[194,157],[185,201],[184,225],[199,229]],
+  // m
+  [[226,162],[221,189],[214,231]], [[221,189],[245,163],[265,158],[276,172],[273,191],[267,228]],
+  [[273,191],[297,162],[315,158],[330,172],[327,220],[338,226]],
+  // y
+  [[359,159],[355,199],[363,219],[382,221],[413,188]], [[420,155],[413,188],[403,230],[385,265],[361,278],[339,271]],
+  // a
+  [[498,173],[479,157],[453,163],[436,189],[437,212],[452,227],[476,218],[495,196]],
+  [[505,151],[495,196],[496,219],[510,223]],
+  // k
+  [[552,112],[545,156],[538,199],[533,228]], [[538,199],[556,185],[603,149]], [[556,185],[576,209],[609,226]]
+ ];
+ const stars = new Map();
+ const joins = new Path2D();
+ for(const stroke of strokes)stroke.forEach(([x,y],i)=>{
+  if(i===0) joins.moveTo(x,y);
+  else joins.lineTo(x,y);
+  stars.set(x+','+y,{x,y,phase:x*1.59+y*.4});
+ });
+ // The brightest stars anchor the capitals, the dot of the i and the descender.
+ const bright = new Set(['29,23','75,53','115,19','208,83','337,41','68,123','14,217','86,228','185,201','265,158','330,172','361,278','495,196','552,112','609,226']);
+ const flare = new Path2D('M0 -1.32 Q.1 -.15 1 0 Q.1 .1 0 1.32 Q-.1 .12 -1 0 Q-.1 -.12 0 -1.32');
+ const light = g.createRadialGradient(0,0,0,0,0,1);
+ light.addColorStop(0,'#fffddfee');
+ light.addColorStop(.18,'#ffde829c');
+ light.addColorStop(.48,'#ffb54a33');
+ light.addColorStop(1,'#ff992000');
+ let px=-1000, py=-1000, start=0, origin=0, scale=0;
+ function size(){
+  if(!canvas.clientWidth)return;
+  const width=Math.round(canvas.clientWidth*Math.min(2.5,devicePixelRatio||1));
+  if(canvas.width===width&&scale)return;
+  canvas.width=width;canvas.height=Math.round(width*300/630);
+  scale=width/630;
+  render(elapsed);
+ }
+ function point(e){
+  const box=canvas.getBoundingClientRect();
+  px=(e.clientX-box.left)*630/box.width;
+  py=(e.clientY-box.top)*300/box.height;
+ }
+ canvas.addEventListener('pointermove',point,{passive:true});
+ canvas.addEventListener('pointerleave',()=>{px=py=-1000});
+ canvas.addEventListener('pointerdown',e=>{point(e);start=elapsed;origin=px},{passive:true});
+ function render(t){
+  if(!scale)return;
+  g.setTransform(scale,0,0,scale,0,0);
+  g.clearRect(0,0,630,300);
+  g.lineCap=g.lineJoin='round';
+  g.lineWidth=5.8;g.strokeStyle='#ffbd572b';g.stroke(joins);
+  g.lineWidth=2.3;g.strokeStyle='#ffeab9';g.stroke(joins);
+  for(const [key,{x,y,phase}] of stars){
+   const anchor=bright.has(key);
+   const wave=paused?0:Math.max(0,1-Math.abs(Math.abs(x-origin)-(t-start)*.54)/82);
+   const hover=paused?0:Math.max(0,1-Math.hypot(x-px,y-py)/82);
+   const shine=Math.max(wave,hover);
+   const blink=paused?0:Math.sin(t*.0022+phase);
+   const r=anchor?5:2.85+.69*Math.cos(phase);
+   const halo=r*(4+.59*blink+3.7*shine);
+   g.save();g.translate(x,y);
+   g.save();g.scale(halo,halo);g.fillStyle=light;g.fillRect(-1,-1,2,2);g.restore();
+   g.fillStyle='#fffde8';
+   g.beginPath();g.arc(0,0,r+.32*blink+shine*1.6,0,Math.PI*2);g.fill();
+   if(anchor||shine>.42){
+    const s=(anchor?9.5:0)+blink*1.6+shine*6;
+    g.scale(s,s);g.rotate(.13*Math.cos(phase));g.fill(flare);
+   }
+   g.restore();
+  }
+ }
+ title.classList.add('lit');
+ new ResizeObserver(size).observe(canvas);
+ size();
+ return render;
+}
+const paintTitle=starLettering($('.hello h1'));
+
 // Place the breeze, lighthouse and water reflections in illustration space.
 // The cloth is drawn afresh from two spines with fixed-length segments.
 // The knots stay on the collar while the wind propagates to the fringes.
-let scene=null,breezeTarget=0,breezeNow=0;
 function scarf(g,x,y,time,scale){
  g.save();g.translate(x,y);g.scale(scale,scale);
  g.lineJoin='round';g.lineCap='round';
@@ -234,6 +331,7 @@ function paint(t){
  ctx.clearRect(0,0,w,h);
  const s=t/1000;
  shore(s);
+ paintTitle(t);
  for(const [x,y,r,p] of night)dot(x,y,r,.5+.42*Math.sin(s*(1+p*.18)+p),r>1.58);
  for(const [x,y,p,r] of flies)dot(x+22*Math.cos(s*.62+p*3),y+19*Math.sin(s*.83+p*4),r,.44+.51*Math.sin(p*8+s*1.7),true);
  if(t>shootAt){meteor(w*(.5+random()*.57),h*.27*random());shootAt=t+3600+random()*3900}
@@ -355,6 +453,7 @@ function motion(){
  btn.setAttribute('aria-label',btn.title);
  $('#motion path').setAttribute('d',paused?'M4 2v14l12-7Z':'M4 3h3v12H4zm7 0h3v12h-3z');
  $('.shower').hidden=paused;
+ if(paused)paintTitle(elapsed);
  if(!paused)frame=requestAnimationFrame(draw);
 }
 $('#motion').onclick=()=>{paused=!paused;motion()};

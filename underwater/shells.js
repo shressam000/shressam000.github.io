@@ -19,6 +19,8 @@
  });
  const frame=$('.relic iframe');
  new ResizeObserver(([entry])=>frame.style.transform='scale('+entry.contentRect.width/1440+')').observe(frame.parentElement);
- const icons=['<path d="M18 12L65 35 44 41 36 63Z" fill="currentColor"/><path d="M52 9v13M45 15h14M14 48v15m-7-8h14" stroke="currentColor" stroke-width="4"/>','<path d="M17 32H58V42Q58 61 38 61T17 42Z" fill="currentColor"/><path d="M55 36C76 30 72 53 55 50M14 65H62M28 26c7-8-8-8 0-17M41 26c7-8-8-8 0-17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/>'];
- all('.role button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',shell(i+3,'<svg viewBox="0 0 76 76">'+icons[i]+'</svg>')));
+ const creatures=['/underwater/assets/pencil-fish.webp','/underwater/assets/coffee-octopus.webp'];
+ all('.role button').forEach((b,i)=>{
+  b.insertAdjacentHTML('afterbegin',shell(i+3,'<img src="'+creatures[i]+'" alt="" width="328" height="328" draggable="false">'));
+ });
 })();

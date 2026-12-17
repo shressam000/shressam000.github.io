@@ -37,7 +37,6 @@ nav a:hover:after{transform:scaleX(1)}
 .hello{position:absolute;left:calc(var(--edge) + 1vw);top:47%;transform:translateY(-50%);width:45%;text-shadow:0 2px 18px #031a3d44;pointer-events:none}
 .hello>*{animation:rise .95s cubic-bezier(.17,.72,.3,1) both}
 h1{font:400 clamp(5.6rem,min(9.1vw,15.25svh),16rem)/.91 var(--serif);letter-spacing:-.066em;margin-left:-.045em}
-.hello p{margin:clamp(1.3rem,2.2vw,3rem) 0 1.5em;max-width:21.8em;font-size:clamp(1.08rem,1.5vw,2.25rem);line-height:1.45;letter-spacing:-.024em;color:#fffaee;animation-delay:.09s;text-wrap:pretty}
 .pill{color:#102745;background:var(--ink);padding:.91em 1.55em;text-shadow:none;font-weight:400;letter-spacing:-.025em;border:1px solid transparent}
 .hello .pill{pointer-events:auto;animation-delay:.16s;box-shadow:0 5px 20px #0a1f3c22;animation-fill-mode:backwards}
 .pill svg{transition:transform .6s}
@@ -146,7 +145,6 @@ a:hover,button:hover{color:var(--link)}
 :root{--edge:4.8vw}
 .vista{min-height:610px}
 .hello{width:49%}
-.hello p{max-width:20em}
 .bio{gap:5vw}
 nav{gap:2em;left:46%}
 #journal article{grid-template-columns:1fr 1fr}
@@ -173,7 +171,6 @@ picture img{object-position:50% 66%}
 .vista:before{background:linear-gradient(#03142c35,transparent 60%,transparent 85%,#02112baf)}
 .hello{width:88%;left:6%;top:13.5%;transform:none}
 h1{font-size:clamp(4rem,min(16.6vw,8.7svh),8rem)}
-.hello p{margin:1.05em 0 1.2em;max-width:21.5em;font-size:clamp(1rem,2.1svh,1.32rem)}
 .hello .pill{font-size:1rem;padding:.72em 1.24em}
 }
 @media(min-aspect-ratio:7/10) and (max-aspect-ratio:13/10){
@@ -181,7 +178,6 @@ h1{font-size:clamp(4rem,min(16.6vw,8.7svh),8rem)}
 picture img{object-position:60% 50%}
 h1{font-size:10vw}
 .hello{width:43%}
-.hello p{font-size:clamp(1rem,1.92vw,1.5rem)}
 }
 @media(max-width:700px){
 :root{--edge:5.5vw}
@@ -220,7 +216,6 @@ nav a{font:1.8rem var(--serif)}
 @media(max-width:700px) and (min-aspect-ratio:7/10){
 .vista{min-height:545px}
 .hello{width:52%}
-.hello p{font-size:.98rem}
 .hello .pill{font-size:.9rem}
 }
 @media(max-width:380px){.place svg,.place span{display:none}.place{display:grid;line-height:1.05}}

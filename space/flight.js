@@ -182,8 +182,8 @@
  function homePose(t,dt){
    const port=tall.matches, narrow=width/height<1.35;
    pilotGlow=follow(pilotGlow,hoverPilot||pilot.matches(':focus-visible')?1:0,9,dt);
-   const x=w*((port?.827:narrow?.585:.493)+(port?.012:.023)*sin(.42*t)+.009*mx);
-   const y=h*((port?.174:narrow?.216:.228)+.012*sin(.92*t)+.007*my)+3*cos(t*1.08);
+   const x=w*((port?.861:narrow?.585:.493)+(port?.012:.023)*sin(.42*t)+.009*mx);
+   const y=h*((port?.166:narrow?.216:.228)+.012*sin(.92*t)+.007*my)+3*cos(t*1.08);
    const span=(port?min(w*.23,148):min(w*.135,238))*(1+.14*pilotGlow);
    pilot.style.width=(span*.73)+'px';pilot.style.height=max(44,span*.46)+'px';
    pilot.style.left=x+'px';pilot.style.top=y+'px';
