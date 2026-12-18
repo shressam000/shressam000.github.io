@@ -60,9 +60,9 @@ nav [aria-current]:after{transform:scaleX(1)}
  pointer-events:none;transform-origin:50% 70%;scale:.85;transition:scale .35s ease;
 }
 .role button:is(:hover,:focus-visible,[aria-expanded=true]) .companion{scale:1}
-.role button[aria-expanded=true] .companion{animation:swim 4.6s ease-in-out infinite}
+.role button[aria-expanded=true] .companion{animation:blastoff 4.6s ease-in-out infinite}
 .role:last-of-type button[aria-expanded=true] .companion{animation:float-cup 5s ease-in-out infinite}
-@keyframes swim{0%,100%{transform:translate(-3%,1%) rotate(-4deg)}50%{transform:translate(2%,-4%) rotate(3deg)}}
+@keyframes blastoff{0%,100%{transform:translate(-3%,1%) rotate(-4deg)}50%{transform:translate(2%,-4%) rotate(3deg)}}
 @keyframes float-cup{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-4deg) translateY(-2%)}}
 @media(max-width:700px){.role{--animal:clamp(3rem,17vw,4.75rem)}}
 .role:last-of-type{border-bottom:1px solid var(--line)}
@@ -378,3 +378,29 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
  .hello .lit{width:min(36vw,78svh)}
  .hello .pill{margin-top:.8rem}
 }
+
+/* The original heading text also serves as the high contrast and print version. */
+.star-script svg{display:none}
+@media screen and (forced-colors:none){
+ .star-script{position:relative;max-width:100%;min-width:0}
+ .star-script>span{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+ .star-script svg{display:block;width:100%;overflow:visible;fill:#fff9db;filter:drop-shadow(0 1px 3px #021437a8)}
+ .star-script path{stroke:#fff8e6;stroke-width:2.65;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.93}
+ .star-script .twinkle{animation:shine-star 3.6s ease-in-out infinite;filter:drop-shadow(0 0 5px #ffc059)}
+ .star-script:hover .twinkle{fill:#ffd981}
+ .star-script circle{transition:fill .22s}
+ #work-name.star-script{width:min(7.2em,53vw)}
+ #jobs.star-script{width:min(5.65em,100%)}
+ #contact-title.star-script{width:min(7.2em,83vw)}
+ #bio-title.star-script{width:min(4.25em,100%)}
+ #bio-title.star-script svg{fill:#152e55;filter:none}
+ #bio-title.star-script path{stroke:#17385c;stroke-width:3.3}
+ #bio-title.star-script .twinkle{fill:#ac551b;filter:none}
+ @media(max-width:850px){#jobs.star-script{width:min(72vw,380px)}}
+ @media(max-width:700px){
+  #work-name.star-script{width:min(82vw,420px)}
+  #bio-title.star-script{width:min(63vw,310px)}
+ }
+}
+@keyframes shine-star{0%,100%{opacity:.75}45%{opacity:1}}
+.paused .star-script .twinkle{animation:none}

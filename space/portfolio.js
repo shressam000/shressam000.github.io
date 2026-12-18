@@ -33,6 +33,29 @@ document.querySelectorAll('.launch').forEach(button => button.addEventListener('
   modal.showModal();
 }));
 $('#close').addEventListener('click',()=>modal.close());
+let reset;
+$('#email').addEventListener('click',async()=>{
+ const address=$('#address'),status=$('#copied');
+ try{
+  await navigator.clipboard.writeText(address.textContent.trim());
+  status.textContent='Email copied!';
+ }catch{
+  const range=document.createRange(),selection=getSelection();
+  range.selectNodeContents(address);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  status.textContent='Email selected';
+  try{
+   if(document.execCommand('copy')){
+    status.textContent='Email copied!';
+    selection.removeAllRanges();
+   }
+  }catch{}
+ }
+ clearTimeout(reset);
+ reset=setTimeout(()=>status.textContent='Copy my email',2500);
+});
+
 const all = s => [...document.querySelectorAll(s)];
 const journal=$('#journal');
 let current=0;
@@ -60,7 +83,7 @@ function displayProject(index){
  $('#art').hidden=!data.src;
  if(data.src){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
-  $('#art').href=index===1?data.href:data.src;
+  $('#art').href=data.href;
  }else if(!preview.hasAttribute('src'))preview.src='/space/origin/index.html';
  $('#next').textContent='Next · '+projects[(index+1)%3].title;
 }
@@ -497,3 +520,74 @@ cardArt.onpointermove=e=>{
  cardArt.style.transform='perspective(1060px) rotateX('+(4-8*(e.clientY-r.top)/r.height)+'deg) rotateY('+(10*(e.clientX-r.left)/r.width-5)+'deg) rotate(-.6deg)';
 };
 cardArt.onpointerleave=()=>cardArt.style.transform='';
+
+// One series of points per stroke, with shared stars at the junctions.
+(() => {
+ const letters={
+ A:'0,96 7,57 17,4 42,1 49,53 53,94/7,57 49,53',
+ B:'1,96 2,50 3,3 34,0 49,17 43,39 28,48 2,50/28,48 51,59 49,82 34,95 1,96',
+ E:'46,1 3,3 1,49 0,96 46,93/1,49 37,47',
+ G:'52,15 32,0 6,13 0,61 12,92 40,95 54,81 53,54 30,56',
+ M:'0,96 2,4 33,55 65,0 64,95',
+ S:'50,13 29,0 3,18 6,40 46,56 50,79 23,96 0,83',
+ a:'42,25 5,38 2,88 49,77 42,25/49,77 52,95',
+ b:'5,0 2,45 0,95 32,91 49,71 44,37 25,29 2,45',
+ c:'45,38 24,26 3,44 0,78 21,96 44,87',
+ d:'51,0 48,35 44,93 14,95 0,71 8,38 31,28 48,35',
+ e:'0,64 46,56 39,32 19,28 3,44 0,64 8,87 30,96 47,85',
+ h:'5,0 2,51 0,95/2,51 28,27 45,35 44,94',
+ i:'4,34 0,94/6,6',
+ k:'6,0 2,63 0,95/44,27 2,63 47,94',
+ l:'6,0 0,94 13,93',
+ n:'2,31 2,49 0,95/2,49 27,27 45,36 45,94',
+ o:'2,46 24,27 46,37 51,73 30,95 5,87 2,46',
+ p:'4,30 2,83 0,120/4,30 32,26 50,45 44,77 21,90 2,83',
+ r:'0,95 2,48 2,30/2,48 21,28 36,31',
+ t:'20,7 17,34 13,84 24,96 37,88/0,36 38,32',
+ u:'4,30 0,80 18,96 44,79 47,27/44,79 46,95',
+ w:'0,29 12,94 34,51 51,94 70,29',
+ x:'0,30 22,62 46,95/47,27 22,62 0,94'
+ };
+ const svgNS='http://www.w3.org/2000/svg';
+ function draw(title){
+  let x=10,d='',points=new Map(),height=108;
+  const text=title.textContent;
+  for(const ch of text){
+   if(ch===' '){x+=34;continue}
+   if(!letters[ch])return;
+   let w=0;
+   for(const stroke of letters[ch].split('/')){
+    stroke.split(' ').forEach((pair,i)=>{
+     const [u,v]=pair.split(',').map(Number);
+     const key=[x+u+Math.round((96-v)*.056),v+9].join(',');
+     w=Math.max(w,u);height=Math.max(height,v+19);
+     d+=(i?'L':'M')+key;
+     points.set(key,key.split(','));
+    });
+   }
+   x+=w+22;
+  }
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 '+x+' '+height);
+  svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(svgNS,'path');
+  path.setAttribute('d',d);
+  svg.append(path);
+  let n=0;
+  for(const [cx,cy] of points.values()){
+   const star=document.createElementNS(svgNS,'circle');
+   star.setAttribute('cx',cx);star.setAttribute('cy',cy);
+   const bright=n%7===0;
+   star.setAttribute('r',bright?5.8:3.8);
+   if(bright){
+    star.setAttribute('class','twinkle');
+    star.style.animationDelay=-n*.37+'s';
+   }
+   svg.append(star);n++;
+  }
+  const span=document.createElement('span');
+  span.textContent=text;
+  title.replaceChildren(span,svg);title.classList.add('star-script');
+ }
+ document.querySelectorAll('#jobs,#work-name,#bio-title,#contact-title').forEach(draw);
+})();

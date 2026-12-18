@@ -541,7 +541,7 @@
  }
  const signals=$('#signals'),airmail=signals.getContext('2d');
  let posted=-10,contactPose=null;
- $('#contact-link').addEventListener('click',()=>{if(!paused){posted=clock;chime(74);wake()}});
+ $('#email').addEventListener('click',()=>{if(!paused){posted=clock;chime(74);wake()}});
  function drawContact(t){
    resize(signals,airmail,width,height,1.6);
    const c=airmail;

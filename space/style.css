@@ -103,6 +103,8 @@ figcaption{text-align:center;margin-top:.35em}
 #contact .section{padding-bottom:2.5vw}
 .contact-row,.end{display:flex;align-items:center;gap:1.2em}
 .contact-row{font-size:clamp(1.1rem,2.3vw,4rem);letter-spacing:-.044em}
+#copied{font-size:1rem;color:var(--soft);letter-spacing:-.02em}
+.contact-row a{margin-left:auto}
 .end{margin-top:9vw;border-top:1px solid var(--line);padding-top:1.8vw;justify-content:space-between;font-size:max(1rem,.9em)}
 #contact{background:linear-gradient(#04173530,#01153586),url(assets/chart.webp) 50% 70%/cover}
 .contact-row{margin-top:3vw}
@@ -211,6 +213,8 @@ nav a{font:1.8rem var(--serif)}
 .list .project-link:after{display:none}
 .section{padding:14vw var(--edge)}
 .contact-row{flex-wrap:wrap;font-size:clamp(1rem,5.2vw,1.5rem);gap:1em;margin-top:1.4em}
+#copied{font-size:.94rem;flex-basis:100%;margin-top:-.6em}
+.contact-row a{margin-left:0}
 .end{font-size:.875rem;margin-top:18vw;padding:5vw 0}
 }
 @media(max-width:700px) and (min-aspect-ratio:7/10){
@@ -232,3 +236,23 @@ nav a{font:1.8rem var(--serif)}
 .planets .project-link:nth-of-type(2):after{transform:rotate(-27deg)}
 .stage{aspect-ratio:1.5}
 }
+
+/* Show the address in full even if the clipboard isn't available. */
+#contact .contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+#contact .contact-row #address{letter-spacing:-.025em;overflow-wrap:anywhere;font-size:clamp(1.08rem,2vw,2.2rem)}
+#contact .contact-row .contact-actions{display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+#contact .contact-actions a,#contact .contact-actions button{
+ margin:0;display:inline-flex;gap:.55em;align-items:center;justify-content:center;min-height:44px;
+ font:inherit;font-size:clamp(.95rem,1.14vw,1.22rem);letter-spacing:-.015em;line-height:1.2;
+}
+#contact .contact-actions #email{background:var(--ink,#fff8e7);color:#0b2642;border-radius:100px;padding:.78em 1.24em;transition:background-color .22s,transform .22s}
+#contact #email:is(:hover,:focus-visible){background:var(--link,#ffdc9f);transform:translateY(-2px)}
+#contact #copied{color:inherit;font-size:inherit;letter-spacing:inherit;margin:0;flex-basis:auto;white-space:nowrap}
+#contact .contact-actions svg{width:1.1em;height:1.1em;flex:none}
+#contact #address{user-select:text}
+@media(max-width:700px){#contact .contact-row{flex-direction:column;gap:1rem}}
+@media(max-width:350px){#contact .contact-actions{gap:12px}#contact .contact-actions #email{padding-inline:.85em}}
+
+#contact .contact-row{justify-content:space-between;align-items:flex-start}
+#contact .contact-actions{align-self:center}
+@media(max-width:700px){#contact .contact-row .contact-actions{align-self:flex-start}}

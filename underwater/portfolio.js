@@ -33,6 +33,29 @@ document.querySelectorAll('.launch').forEach(button => button.addEventListener('
   modal.showModal();
 }));
 $('#close').addEventListener('click',()=>modal.close());
+let reset;
+$('#email').addEventListener('click',async()=>{
+ const address=$('#address'),status=$('#copied');
+ try{
+  await navigator.clipboard.writeText(address.textContent.trim());
+  status.textContent='Email copied!';
+ }catch{
+  const range=document.createRange(),selection=getSelection();
+  range.selectNodeContents(address);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  status.textContent='Email selected';
+  try{
+   if(document.execCommand('copy')){
+    status.textContent='Email copied!';
+    selection.removeAllRanges();
+   }
+  }catch{}
+ }
+ clearTimeout(reset);
+ reset=setTimeout(()=>status.textContent='Copy my email',2500);
+});
+
 const all = s => [...document.querySelectorAll(s)];
 const journal=$('#journal');
 let current=0;
@@ -53,7 +76,7 @@ function displayProject(index){
  $('#art').hidden=!data.src;
  if(data.src){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
-  $('#art').href=index===1?data.href:data.src;
+  $('#art').href=data.href;
  }else if(!preview.hasAttribute('src'))preview.src='/underwater/origin/index.html';
  $('#next').textContent='Next · '+projects[(index+1)%3].title;
 }
