@@ -116,6 +116,75 @@ function recast(){
  if(!paused&&depth<-.97&&!diving&&(castTime<reelStart||castTime>impact+.32))castTime=reelStart;
 }
 captain.onclick=recast;
+// Trigger once at the moving waterline, then rearm only near the surface.
+const bubbleButton=$('#bubbles');
+let audio,volume,submerged=false,muted=false,pendingDive=0;
+try{muted=localStorage.getItem('dive-muted')==='yes'}catch{}
+function soundState(){
+ bubbleButton.setAttribute('aria-pressed',String(!muted));
+ bubbleButton.title=muted?'Turn on bubble sound':'Mute bubble sound';
+}
+function unlockSound(){
+ if(muted||document.hidden)return;
+ try{
+  if(!audio){
+   audio=new (window.AudioContext||window.webkitAudioContext)();
+   volume=audio.createGain();
+   volume.gain.value=.55;volume.connect(audio.destination);
+   audio.onstatechange=()=>{
+    if(audio.state==='running'&&pendingDive>performance.now()&&submerged)bubbleRush();
+   };
+  }
+  if(audio.state!=='running')audio.resume().catch(()=>{});
+ }catch{bubbleButton.hidden=true}
+}
+function bubbleRush(){
+ if(muted||document.hidden)return;
+ if(!audio||audio.state!=='running'){pendingDive=performance.now()+1700;return}
+ pendingDive=0;
+ const now=audio.currentTime+.015;
+ // Low filtered turbulence behind short resonant, rising bubbles.
+ const bed=audio.createBuffer(1,Math.floor(audio.sampleRate*1.6),audio.sampleRate);
+ const samples=bed.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ const wash=audio.createBufferSource(),filter=audio.createBiquadFilter(),level=audio.createGain();
+ wash.buffer=bed;filter.type='lowpass';
+ filter.frequency.setValueAtTime(1150,now);filter.frequency.exponentialRampToValueAtTime(160,now+1.4);
+ level.gain.setValueAtTime(0,now);level.gain.linearRampToValueAtTime(.38,now+.1);level.gain.exponentialRampToValueAtTime(.001,now+1.55);
+ wash.connect(filter).connect(level).connect(volume);wash.start(now);
+ for(let i=0;i<29;i++){
+  const f=i/29,at=now+1.45*f*f+.032*Math.random();
+  const hz=155+Math.random()*340+390*f, length=.065+Math.random()*.09;
+  const pop=audio.createOscillator(),env=audio.createGain();
+  pop.frequency.setValueAtTime(hz,at);
+  pop.frequency.exponentialRampToValueAtTime(hz*(1.4+.48*Math.random()),at+length);
+  env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(.135*(1-.65*f),at+.008);
+  env.gain.exponentialRampToValueAtTime(.0001,at+length);
+  pop.connect(env).connect(volume);pop.start(at);pop.stop(at+length+.005);
+ }
+}
+soundState();
+for(const evt of ['pointerdown','touchend','keydown','click','wheel']){
+ window.addEventListener(evt,e=>{
+  if(!(e.target instanceof Node&&bubbleButton.contains(e.target))&&audio?.state!=='running')unlockSound();
+ },{passive:true,capture:true});
+}
+bubbleButton.onclick=()=>{
+ muted=!muted;soundState();
+ try{localStorage.setItem('dive-muted',muted?'yes':'no')}catch{}
+ pendingDive=0;
+ if(!muted)unlockSound();
+ if(volume)volume.gain.setTargetAtTime(muted?0:.55,audio.currentTime,.012);
+ if(!muted)bubbleRush();
+};
+function waterline(depth){
+ if(depth<-.84){submerged=false;pendingDive=0}
+ else if(!submerged&&depth>-.6){
+  submerged=true;
+  if(audio)bubbleRush();
+ }
+}
+
 function castCamera(target,elapsed){
  if(paused){
   diving=false;armed=false;
@@ -850,6 +919,7 @@ function frame(now){
  // Keep the original deep-water swim between Experience and Contact,
  // with no second stop for the biography.
  depth=chapter+smooth(chapter-(lastScene-1));
+ waterline(depth);
  if(diveArrow.classList.contains('submerged')!==(target>-.982))diveArrow.classList.toggle('submerged',target>-.982);
  if(dirty||oldDepth!==depth){
   oldDepth=depth;dirty=false;

@@ -86,8 +86,9 @@ nav i{position:absolute;height:2px;bottom:3px;left:0;background:var(--ink);borde
 a:active,button:active{scale:.97}
 .line-link{text-decoration:underline;text-underline-offset:5px}
 #homeTime{gap:.5em}
-.controls{gap:1.65em}
-#pause{width:40px;height:40px;border:1px solid #fffb;display:grid;place-items:center;border-radius:50%}
+.controls{gap:.65em}
+#bubbles[aria-pressed=true] .silent,#bubbles[aria-pressed=false] .waves,#bubbles[hidden]{display:none}
+#bubbles,#pause{width:40px;height:40px;border:1px solid #fffb;display:grid;place-items:center;border-radius:50%}
 #pause i{height:14px;width:10px;border-inline:3px solid}
 .paused #pause i{height:0;width:0;border:7px solid transparent;border-right:0;border-left:11px solid;margin-left:3px}
 main{position:relative;pointer-events:none;z-index:2}
@@ -181,8 +182,8 @@ section,#intro{padding:clamp(87px,13svh,160px) 7vw 48svh;align-items:flex-start;
 #intro p{font-size:clamp(1rem,3.65vw,1.22rem);line-height:1.44;margin:.78em 0}
 .pill{font-size:.9rem;padding:.86em 1.26em}
 footer{height:68px;font-size:.79rem}
-.controls{gap:1em}
-#pause{width:36px;height:36px}
+.controls{gap:.45em}
+#bubbles,#pause{width:36px;height:36px}
 #homeTime{gap:.28em}
 #homeTime svg{width:14px}
 h2,.discovery h2{font-size:12.4vw}

@@ -128,30 +128,19 @@ function starLettering(title) {
  const g = canvas.getContext('2d');
  if(!g)return ()=>{};
  const strokes = [
-  // Hi,
-  [[29,23],[24,57],[18,93]], [[81,17],[75,53],[71,87]], [[24,57],[75,53]],
-  [[111,45],[105,84],[116,81]], [[115,19]],
-  [[142,79],[139,91],[130,101]],
-  // I’m
-  [[190,25],[216,21],[241,18]], [[216,21],[208,83]], [[182,87],[208,83],[230,79]],
-  [[264,14],[261,25],[253,35]],
-  [[288,42],[281,82]], [[285,61],[301,44],[315,41],[321,51],[315,80]],
-  [[320,57],[337,41],[351,39],[357,50],[354,76],[363,80]],
-  // S
-  [[110,149],[98,129],[68,123],[36,135],[28,157],[43,173],[84,188],[98,205],[86,228],[54,239],[25,235],[14,217]],
-  // a
-  [[188,176],[169,160],[146,165],[127,189],[124,215],[138,231],[161,225],[185,201]],
-  [[194,157],[185,201],[184,225],[199,229]],
-  // m
-  [[226,162],[221,189],[214,231]], [[221,189],[245,163],[265,158],[276,172],[273,191],[267,228]],
-  [[273,191],[297,162],[315,158],[330,172],[327,220],[338,226]],
-  // y
-  [[359,159],[355,199],[363,219],[382,221],[413,188]], [[420,155],[413,188],[403,230],[385,265],[361,278],[339,271]],
-  // a
-  [[498,173],[479,157],[453,163],[436,189],[437,212],[452,227],[476,218],[495,196]],
-  [[505,151],[495,196],[496,219],[510,223]],
-  // k
-  [[552,112],[545,156],[538,199],[533,228]], [[538,199],[556,185],[603,149]], [[556,185],[576,209],[609,226]]
+  // Hi, I’m
+  [[32,21],[25,67],[18,112]], [[86,17],[80,61],[74,107]], [[25,67],[80,61]],
+  [[117,52],[110,104]], [[121,21]], [[144,99],[134,122]],
+  [[190,28],[213,25],[236,22]], [[213,25],[203,103]], [[180,106],[203,103],[226,100]],
+  [[262,15],[252,42]],
+  [[278,99],[284,47],[318,77],[354,40],[352,97]],
+  // Samyak
+  [[103,166],[64,143],[24,179],[32,217],[91,245],[96,284],[49,313],[13,290]],
+  [[187,184],[132,206],[128,296],[199,278],[187,184]], [[199,278],[203,307]],
+  [[231,303],[236,185],[286,254],[340,180],[335,299]],
+  [[363,186],[392,286],[438,177]], [[392,286],[354,367]],
+  [[495,174],[448,202],[447,288],[511,267],[495,174]], [[511,267],[518,298]],
+  [[551,133],[543,243],[540,296]], [[606,172],[543,243],[610,294]]
  ];
  const stars = new Map();
  const joins = new Path2D();
@@ -161,7 +150,7 @@ function starLettering(title) {
   stars.set(x+','+y,{x,y,phase:x*1.59+y*.4});
  });
  // The brightest stars anchor the capitals, the dot of the i and the descender.
- const bright = new Set(['29,23','75,53','115,19','208,83','337,41','68,123','14,217','86,228','185,201','265,158','330,172','361,278','495,196','552,112','609,226']);
+ const bright = new Set(['32,21','121,21','203,103','64,143','49,313','340,180','354,367','511,267','606,172']);
  const flare = new Path2D('M0 -1.32 Q.1 -.15 1 0 Q.1 .1 0 1.32 Q-.1 .12 -1 0 Q-.1 -.12 0 -1.32');
  const light = g.createRadialGradient(0,0,0,0,0,1);
  light.addColorStop(0,'#fffddfee');
@@ -173,14 +162,14 @@ function starLettering(title) {
   if(!canvas.clientWidth)return;
   const width=Math.round(canvas.clientWidth*Math.min(2.5,devicePixelRatio||1));
   if(canvas.width===width&&scale)return;
-  canvas.width=width;canvas.height=Math.round(width*300/630);
+  canvas.width=width;canvas.height=Math.round(width*390/630);
   scale=width/630;
   render(elapsed);
  }
  function point(e){
   const box=canvas.getBoundingClientRect();
   px=(e.clientX-box.left)*630/box.width;
-  py=(e.clientY-box.top)*300/box.height;
+  py=(e.clientY-box.top)*390/box.height;
  }
  canvas.addEventListener('pointermove',point,{passive:true});
  canvas.addEventListener('pointerleave',()=>{px=py=-1000});
@@ -188,24 +177,24 @@ function starLettering(title) {
  function render(t){
   if(!scale)return;
   g.setTransform(scale,0,0,scale,0,0);
-  g.clearRect(0,0,630,300);
+  g.clearRect(0,0,630,390);
   g.lineCap=g.lineJoin='round';
-  g.lineWidth=5.8;g.strokeStyle='#ffbd572b';g.stroke(joins);
-  g.lineWidth=2.3;g.strokeStyle='#ffeab9';g.stroke(joins);
+  g.lineWidth=4;g.strokeStyle='#cedfff1c';g.stroke(joins);
+  g.lineWidth=1.85;g.strokeStyle='#fff9e2e8';g.stroke(joins);
   for(const [key,{x,y,phase}] of stars){
    const anchor=bright.has(key);
    const wave=paused?0:Math.max(0,1-Math.abs(Math.abs(x-origin)-(t-start)*.54)/82);
    const hover=paused?0:Math.max(0,1-Math.hypot(x-px,y-py)/82);
    const shine=Math.max(wave,hover);
    const blink=paused?0:Math.sin(t*.0022+phase);
-   const r=anchor?5:2.85+.69*Math.cos(phase);
-   const halo=r*(4+.59*blink+3.7*shine);
+   const r=anchor?4.6:3.25+.55*Math.cos(phase);
+   const halo=r*(3+.42*blink+3.7*shine);
    g.save();g.translate(x,y);
    g.save();g.scale(halo,halo);g.fillStyle=light;g.fillRect(-1,-1,2,2);g.restore();
    g.fillStyle='#fffde8';
    g.beginPath();g.arc(0,0,r+.32*blink+shine*1.6,0,Math.PI*2);g.fill();
    if(anchor||shine>.42){
-    const s=(anchor?9.5:0)+blink*1.6+shine*6;
+    const s=(anchor?6:0)+blink*1.6+shine*6;
     g.scale(s,s);g.rotate(.13*Math.cos(phase));g.fill(flare);
    }
    g.restore();
