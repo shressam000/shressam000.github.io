@@ -937,7 +937,7 @@ function frame(now){
    }
    active(i);prevIndex=i;$('#homeTime').hidden=i!==0;$('#depth').hidden=!i}
   const m=Math.round(depth*depth*18);
-  if(m!==reading){$('#depth').textContent='↑  '+m+' m  ·  Surface';reading=m}
+  if(m!==reading){$('#depth').textContent=m+' m  ·  Surface';reading=m}
   copy.forEach((el,index)=>{
    const d=index-chapter;
    const alpha=1-smooth((abs(d)-.18)/.39);

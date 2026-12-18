@@ -277,8 +277,6 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
 #tools #sound:is(:hover,:focus-visible)::after{opacity:1;transition-delay:.23s}
 .journal-bar .script{display:flex;gap:.34em;align-items:center}
 #stamp{width:1.95em;height:1.95em;display:block;flex-shrink:0;margin-left:-.21em}
-#next::after{content:'→';display:inline-block;margin-left:.62em;transition:transform .24s ease-out}
-#next:hover::after{transform:translateX(.2em)}
 .project-page{background-image:radial-gradient(ellipse at 9% 104%,var(--glow,#306ac9ba),transparent 65%),url(assets/wayfarer.webp)}
 [data-page=city-watch]{--glow:#7941caa6}
 [data-page=zara]{--glow:#bdb6cf66}
