@@ -251,11 +251,11 @@
  // Each location has its own HTML entry point. An in-site flight can keep
  // its camera, audio and spinning worlds alive across a change of scene.
  const pages={top:vista,work,experience,about:$('#about'),contact:$('#contact')};
- const names={top:'Design Portfolio',work:'Selected work',experience:'Experience',about:'About Me',contact:'Get in touch'};
- const routes={top:'/space/',work:'/space/work/',experience:'/space/experience/',about:'/space/about/',contact:'/space/contact/'};
+ const names={top:'Design Portfolio',work:'Projects',experience:'Experience',about:'About Me',contact:'Get in touch'};
+ const routes={top:'/space/',work:'/space/projects/',experience:'/space/experience/',about:'/space/about/',contact:'/space/contact/'};
  for(const project of projects){
    names[project.id]=project.title;
-   routes[project.id]='/space/work/'+project.id+'/';
+   routes[project.id]='/space/projects/'+project.id+'/';
  }
  const projectPage=$('.project-page'),controls=$('.controls');
  const flightTargets=all('main,header,.skip');
@@ -263,8 +263,9 @@
  function readPage(){
    const hash=location.hash.slice(1);
    const part=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop();
+   if(hash==='projects')return 'work';
    if(Object.hasOwn(routes,hash))return hash;
-   return Object.hasOwn(routes,part)?part:'top';
+   return part==='projects'?'work':Object.hasOwn(routes,part)?part:'top';
  }
  let here=readPage();
  function updateNavigation(){
@@ -350,7 +351,7 @@
    currentFlight={destination,skyStart,project,index,origin,from,source,start:performance.now(),duration,
      arrived:false,base:frameTravel,routeId,flip:routeId%2?1:-1,rollStart:null};
    $('#destination').textContent=destination==='top'?'Flying home':project?'Landing on '+names[destination]:
-     ({work:'Flying to my work',experience:'Flying to experience',about:'Flying to Seattle',contact:'Flying to get in touch'})[destination];
+     ({work:'Flying to my projects',experience:'Flying to experience',about:'Flying to Seattle',contact:'Flying to get in touch'})[destination];
    $('#flight-hint').textContent=compact.matches?'Drag to steer · Tap to roll':'Move to steer · Tap the sky to roll';
    $('#flight-hint').hidden=project;
    crossing.hidden=false;root.classList.add('flying');

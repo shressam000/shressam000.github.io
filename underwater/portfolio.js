@@ -1,9 +1,5 @@
 const $ = s => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const screenBox = $('.screen');
-new ResizeObserver(() => {
-  screenBox.style.setProperty('--zoom', screenBox.clientWidth / 1440);
-}).observe(screenBox);
 function updateTime(){
  const now = new Date();
  $('#clock').dateTime = now.toISOString();
@@ -22,11 +18,10 @@ menu.addEventListener('click',()=>toggleMenu(menu.getAttribute('aria-expanded') 
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.controls'))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('header').classList.contains('show')){toggleMenu(false);menu.focus()}});
 const modal = $('#demo');
-const preview = $('#preview');
 document.querySelectorAll('.launch').forEach(button => button.addEventListener('click',()=>{
   if(!$('#mount iframe')){
     const app = document.createElement('iframe');
-    app.src = preview.src;
+    app.src = '/underwater/origin/index.html';
     app.title = 'Interactive FashionForward Origin shipment dashboard';
     $('#mount').appendChild(app);
   }
@@ -77,7 +72,7 @@ function displayProject(index){
  if(data.src){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
   $('#art').href=data.href;
- }else if(!preview.hasAttribute('src'))preview.src='/underwater/origin/index.html';
+ }
  $('#next').textContent='Next · '+projects[(index+1)%3].title;
 }
 
@@ -135,7 +130,7 @@ all('nav a').forEach(a=>{
 });
 $('nav').onmouseleave=()=>line(navItem);
 function active(i){
- const id=i===0?'about':scenes[i].classList.contains('discovery')?'work':scenes[i].id;
+ const id=i===0?'about':scenes[i].classList.contains('discovery')?'projects':scenes[i].id;
  const a=$('nav a[href="#'+id+'"]');
  if(navItem===a)return;
  navItem?.removeAttribute('aria-current');navItem=a;
@@ -151,10 +146,10 @@ function travel(s,instant){
  if(instant||paused)return scrollTo(0,target);
  diveTween=gsap.to(pos,{y:target,duration:Math.min(2.6,.95+Math.abs(target-scrollY)/innerHeight*.28),ease:'power2.inOut',onUpdate:()=>scrollTo(0,pos.y)});
 }
-const sceneIDs=['work','city-watch','zara'];
+const sceneIDs=['projects','city-watch','zara'];
 let enteredFromSite=false;
 function route(instant=false){
- const id=location.hash.slice(1);
+ const id=location.hash==='#work'?'projects':location.hash.slice(1);
  const index=projects.findIndex(p=>id==='view-'+p.id);
  if(index>=0){
   if(instant)travel(scenes[index+1],true);

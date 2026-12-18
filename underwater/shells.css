@@ -22,8 +22,8 @@ header,footer{transition:opacity .32s}
 .oyster:before{content:'';position:absolute;inset:12% 3% 2%;background:radial-gradient(ellipse,var(--rim),transparent 68%);opacity:.24}
 .lid{transform:rotateX(81deg);transition:transform .75s cubic-bezier(.21,.8,.24,1.12)}
 .gem{position:absolute;left:17%;width:66%;bottom:29%;aspect-ratio:1.44;border:4px solid var(--rim);border-radius:6%;overflow:hidden;background:white;box-shadow:0 7px 12px #10153455;opacity:0;transform:translateY(40%) scale(.1);transform-origin:center bottom;transition:transform .55s cubic-bezier(.2,.94,.25,1.22) .18s,opacity .24s .2s}
-.gem img,.gem iframe{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.gem iframe{width:1440px;height:1000px;transform-origin:0 0}
+.gem img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+
 .role button[aria-expanded=false] .lid{transform:rotateX(52deg)}
 .surfaced .relic .lid,.relic:focus .lid,.surfaced button[aria-expanded=true] .lid,.role button:hover .lid,.role button:focus-visible .lid{transform:rotateX(0)}
 .surfaced .relic .gem,.relic:focus .gem,.surfaced button[aria-expanded=true] .gem,.role button:hover .gem,.role button:focus-visible .gem{opacity:1;transform:none}
@@ -122,4 +122,11 @@ header,footer{transition:opacity .32s}
 @media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
  .role .oyster::after{left:-19%;width:126%}
  #experience .role button{grid-template-columns:22vw 1fr 1em;column-gap:clamp(14px,4vw,25px)}
+}
+
+/* Keep preview dimensions independent of image decoding and mobile auto-sizing. */
+.discovery .gem{height:63.4%;aspect-ratio:auto;contain:layout paint;box-sizing:border-box}
+.discovery .gem img{display:block;position:absolute;inset:0;max-width:100%;max-height:100%}
+@media(max-aspect-ratio:9/10),(max-width:690px) and (orientation:portrait){
+ .discovery .gem{height:65.6%}
 }

@@ -10,6 +10,6 @@ const projects = [
  {id:'zara',category:'INFO 331 · Research & information architecture',title:'ZARA Website Redesign',
  problem:'I explored how ZARA’s website could make online shopping easier without losing its visual identity. I looked at how users navigate the website, browse categories, and find products.',
  solution:'Using personas, sitemaps, user flows, and wireframes, I redesigned the navigation to make products easier to find.',
- src:'/underwater/assets/zara-navigation.jpg',alt:'ZARA before and after navigation and product grid',href:'/underwater/assets/zara-redesign.pdf',label:'View presentation',more:'/underwater/assets/zara-navigation.jpg'}
+ src:'/underwater/assets/zara-cover.png',alt:'ZARA website redesign presentation cover',href:'/underwater/assets/zara-redesign.pdf',label:'Presentation slides'}
 ];
 if(typeof module!=='undefined')module.exports=projects;

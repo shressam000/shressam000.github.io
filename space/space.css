@@ -389,7 +389,7 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
  .star-script .twinkle{animation:shine-star 3.6s ease-in-out infinite;filter:drop-shadow(0 0 5px #ffc059)}
  .star-script:hover .twinkle{fill:#ffd981}
  .star-script circle{transition:fill .22s}
- #work-name.star-script{width:min(7.2em,53vw)}
+ #work-name.star-script{width:min(4.35em,46vw)}
  #jobs.star-script{width:min(5.65em,100%)}
  #contact-title.star-script{width:min(7.2em,83vw)}
  #bio-title.star-script{width:min(4.25em,100%)}
@@ -398,7 +398,7 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
  #bio-title.star-script .twinkle{fill:#ac551b;filter:none}
  @media(max-width:850px){#jobs.star-script{width:min(72vw,380px)}}
  @media(max-width:700px){
-  #work-name.star-script{width:min(82vw,420px)}
+  #work-name.star-script{width:min(58vw,286px)}
   #bio-title.star-script{width:min(63vw,310px)}
  }
 }

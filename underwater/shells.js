@@ -13,12 +13,11 @@
  all('.discovery').forEach((section,i)=>{
  const original=section.querySelector('a'),link=original.cloneNode(false);
  link.className='relic';link.setAttribute('aria-label','Open '+projects[i].title+' preview');
- link.innerHTML=shell(i,i?'<img alt="" src="'+projects[i].src+'">':'<iframe src="/underwater/origin/index.html" title="Shipment dashboard thumbnail" inert tabindex="-1"></iframe>');
+ const src=i?projects[i].src:'/underwater/assets/shipments.svg';
+ link.innerHTML=shell(i,'<img alt="" src="'+src+'">');
  link.onclick=original.onclick;
  section.append(link);
  });
- const frame=$('.relic iframe');
- new ResizeObserver(([entry])=>frame.style.transform='scale('+entry.contentRect.width/1440+')').observe(frame.parentElement);
  const creatures=['/underwater/assets/pencil-fish.webp','/underwater/assets/coffee-octopus.webp'];
  all('.role button').forEach((b,i)=>{
   b.insertAdjacentHTML('afterbegin',shell(i+3,'<img src="'+creatures[i]+'" alt="" width="328" height="328" draggable="false">'));
