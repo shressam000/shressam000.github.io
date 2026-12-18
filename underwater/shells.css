@@ -151,3 +151,17 @@ header,footer{transition:opacity .32s}
   #links .shoal-nav+.shoal-nav{border-top:1px solid #cdeffd33}
  }
 }
+
+/* Warm light follows the silhouettes, including when the school scatters. */
+@media screen and (forced-colors:none){
+ .shoal-type canvas{
+  filter:drop-shadow(0 0 2px #ffcf38cb) drop-shadow(0 0 7px #ffab237a);
+ }
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.paused) .shoal-type canvas{animation:lantern-shoal 4.6s ease-in-out infinite alternate}
+ }
+}
+@keyframes lantern-shoal{
+ from{filter:drop-shadow(0 0 1.4px #ffda4fa8) drop-shadow(0 0 5px #ffab2359)}
+ to{filter:drop-shadow(0 0 2.6px #ffda4feb) drop-shadow(0 0 9px #ffab239c)}
+}
