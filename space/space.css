@@ -404,3 +404,26 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
 }
 @keyframes shine-star{0%,100%{opacity:.75}45%{opacity:1}}
 .paused .star-script .twinkle{animation:none}
+
+/* Reuse the hand-plotted lettering inside the collapsible navigation. */
+@media screen and (max-width:700px) and (forced-colors:none){
+ header.show #nav{gap:3px;max-height:calc(100dvh - 100px);overflow:auto;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 8% 15%,#102f55,#061a36 78%)}
+ #nav .star-script{display:flex;align-items:center;min-height:58px;padding:10px 0;line-height:1}
+ #nav .star-script svg{height:auto;width:var(--word-width);max-width:100%;pointer-events:none}
+ #nav .star-script path{stroke-width:3.9}
+ #nav .star-script circle{r:5px}
+ #nav .star-script .twinkle{r:6.4px}
+ #nav .star-script:is([aria-current],:focus-visible,:hover) path{stroke:#ffdb8f}
+ #nav .star-script:is([aria-current],:focus-visible,:hover) circle{fill:#ffe0a5}
+ #nav .star-script:after{bottom:0;transform:none;opacity:.17}
+ #nav .star-script:last-of-type:after{opacity:0}
+ #nav .controls{margin-top:.7em}
+ @media (prefers-reduced-motion:no-preference){
+  html:not(.paused) .show #nav .star-script path{animation:chart-menu .55s ease-out both}
+ }
+}
+@media screen and (min-width:701px){
+ #nav .star-script svg{display:none}
+ #nav .star-script>span{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+}
+@keyframes chart-menu{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}

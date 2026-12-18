@@ -571,10 +571,12 @@ cardArt.onpointerleave=()=>cardArt.style.transform='';
    x+=w+22;
   }
   const svg=document.createElementNS(svgNS,'svg');
+  if(title.matches('#nav a'))title.style.setProperty('--word-width',x*.36+'px');
   svg.setAttribute('viewBox','0 0 '+x+' '+height);
   svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(svgNS,'path');
   path.setAttribute('d',d);
+  path.setAttribute('pathLength','1');
   svg.append(path);
   let n=0;
   for(const [cx,cy] of points.values()){
@@ -592,5 +594,5 @@ cardArt.onpointerleave=()=>cardArt.style.transform='';
   span.textContent=text;
   title.replaceChildren(span,svg);title.classList.add('star-script');
  }
- document.querySelectorAll('#jobs,#work-name,#bio-title,#contact-title').forEach(draw);
+ document.querySelectorAll('#jobs,#work-name,#bio-title,#contact-title,#nav a').forEach(draw);
 })();
