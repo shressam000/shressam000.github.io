@@ -73,7 +73,7 @@ function displayProject(index){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
   $('#art').href=data.href;
  }
- $('#next').textContent='Next · '+projects[(index+1)%3].title;
+ $('#next').textContent='Next · '+projects[(index+1)%projects.length].title;
 }
 
 const scenes=all('main section:not(#surface)');
@@ -146,7 +146,7 @@ function travel(s,instant){
  if(instant||paused)return scrollTo(0,target);
  diveTween=gsap.to(pos,{y:target,duration:Math.min(2.6,.95+Math.abs(target-scrollY)/innerHeight*.28),ease:'power2.inOut',onUpdate:()=>scrollTo(0,pos.y)});
 }
-const sceneIDs=['projects','city-watch','zara'];
+const sceneIDs=['projects','city-watch','zara','bitefinder'];
 let enteredFromSite=false;
 function route(instant=false){
  const id=location.hash==='#work'?'projects':location.hash.slice(1);
@@ -185,7 +185,7 @@ journal.onclick=e=>{
 all('.exit').forEach(b=>b.onclick=leave);
 $('#next').onclick=()=>{
  journal.close();enteredFromSite=false;
- history.replaceState(null,'','#'+sceneIDs[(current+1)%3]);route();
+ history.replaceState(null,'','#'+sceneIDs[(current+1)%projects.length]);route();
 };
 if(location.hash)requestAnimationFrame(()=>route(true));
 

@@ -425,3 +425,8 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
  #nav .star-script>span{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
 }
 @keyframes chart-menu{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+
+[data-page=bitefinder]{--glow:#ef76416e}
+.planets .project-link:nth-of-type(4){padding-top:0}
+@media(min-width:701px){.planets .project-link{width:24.7%}.planets .caption strong{font-size:clamp(1rem,2vw,2.5rem)}}
+@media(max-width:700px){.planets .project-link:nth-of-type(4){flex-direction:row-reverse;text-align:right}}

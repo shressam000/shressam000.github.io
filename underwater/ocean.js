@@ -452,7 +452,7 @@ function sceneOverflow(i){
  return mobile?clamp(off[i]+size[i]-H-lastY,0,max(0,size[i]-H)):0;
 }
 function fish(){
- const clearText=mobile?.47+(.17+sceneOverflow(4)/H)*(1-smooth(abs(depth-4)*2))
+ const clearText=mobile?.47+(.17+sceneOverflow(5)/H)*(1-smooth(abs(depth-5)*2))
    +(.17+sceneOverflow(0)/H)*(1-smooth(abs(depth)*2)):0;
  const factor=clamp(W/1350,.62,1.28);
  for(let i=0;i<schools.length;i++){
@@ -462,7 +462,7 @@ function fish(){
   let x=dir===1?x0:W-x0;
   let y=(group+(f.y-.5)*.183+sin(t*1.5+f.phase)*.021+.096*sin(depth*2.4+group*8+x0/W*5-t*.51))*H;
   if(x<-80||x>W+80)continue;
-  const textRight=depth>1.5&&depth<2.5||depth>3.5&&depth<4.5;
+  const textRight=depth>1.5&&depth<2.5||depth>3.5&&depth<5.5;
   // Keep the fish visible around the text, softened behind the actual reading area.
   const edge=textRight?1-x/W:x/W;
   const fade=mobile?smooth((y/H-clearText)*9):max(smooth((edge-(depth>3.5?.52:.416))*7),smooth((abs(y/H-.46)-.238)*8));
@@ -579,7 +579,7 @@ const foreground=[
  [.75,.78,.63,.25],[.07,.84,.87,-.16],[.495,.475,1,.16]
 ];
 function jellyGarden(){
- const delta=depth-4;
+ const delta=depth-5;
  if(abs(delta)>.94){jelly.hidden=true;return}
  const fade=1-smooth((abs(delta)-.29)/.58);
  if(!fade){jelly.hidden=true;return}
@@ -587,7 +587,7 @@ function jellyGarden(){
  const left=mobile?-.026*W:-.018*W;
  const width=W*(mobile?1.044:.47+.53*spread);
  const height=H*(mobile?.273+.38*spread:.829);
- const top=H*(mobile?.685-.18*spread:.103)-H*delta*.81+sceneOverflow(4)*(1-spread);
+ const top=H*(mobile?.685-.18*spread:.103)-H*delta*.81+sceneOverflow(5)*(1-spread);
  const r=min(width*.204,height*.257);
  const age=t-jolt;
  const ping=sin(PI*clamp(age/2))**2;
@@ -635,7 +635,7 @@ function landscape(){
  ctx.globalAlpha=.13+.69*d;
  shade(0,0,0,H,'#062559','#04214f','#071431');
  ctx.globalAlpha=1;
- const right=max(1-smooth(abs(depth-2)*1.8),1-smooth(abs(depth-4)*1.8));
+ const right=max(1-smooth(abs(depth-2)*1.8),1-smooth(max(0,abs(depth-4.5)-.5)*1.8));
  if(mobile)shade(0,0,0,H*.74,'#03193290','#0217339c','transparent');
  else{
   ctx.globalAlpha=1-right;
@@ -680,10 +680,10 @@ function visitors(){
   if(!alpha)continue;
   const dir=i%2===0?1:-1;
   const x=W*((dir===1?.224:.775)+.09*sin(t*.38+i)+.69*dir*delta);
-  const y=H*((mobile?(i===4?.855:i===5?.9:.466):i===4?.72:.157)+.041*cos(t*.78+i)+.78*delta)+(i===4?sceneOverflow(4):0);
+  const y=H*((mobile?(i===5?.855:i===4?.9:.466):i===5?.72:.157)+.041*cos(t*.78+i)+.78*delta)+(i===5?sceneOverflow(5):0);
   const w=size*(mobile?.20:.144);
   swimmer([0,1,4,3,5,2][i],x,y,w,dir,i,alpha);
-  if(i!==4)swimmer(i===3?3:1,x-dir*.81*w,y+.17*w,.59*w,dir,i+1,alpha);
+  if(i!==5)swimmer(i===3?3:1,x-dir*.81*w,y+.17*w,.59*w,dir,i+1,alpha);
  }
  // Between stops, a second, faster layer crosses the fishing line.
  for(let i=1;i<=5;i++){
@@ -816,9 +816,9 @@ function deep(){
  jellyGarden();
  passage();fish();visitors();kelp();
  const i=Math.round(depth);
- if(i>=1&&i<=3&&abs(depth-i)<.46&&!collected.has(i)){
-  const x=mobile?[0,.92,.08,.91][i]:[0,.876,.162,.88][i];
-  const y=[0,.825,.815,.814][i];
+ if(i>=1&&i<=4&&abs(depth-i)<.46&&!collected.has(i)){
+  const x=mobile?[0,.92,.08,.91,.08][i]:[0,.876,.162,.88,.162][i];
+  const y=[0,.825,.815,.814,.815][i];
   const py=H*((mobile?.8:y)+(i-depth)*.23);
   position(treasure,W*x,py,44,44);
   treasure.dataset.scene=i;
@@ -843,8 +843,8 @@ treasure.onclick=()=>{
  collected.add(Number(treasure.dataset.scene));
  spray(...center(treasure),24);
  treasure.hidden=true;
- notify(collected.size===3?'All 3 shells collected!':'Shell found!  '+collected.size+' / 3');
- if(collected.size===3)spray(W/2,H*.88,24,true);
+ notify(collected.size===4?'All 4 shells collected!':'Shell found!  '+collected.size+' / 4');
+ if(collected.size===4)spray(W/2,H*.88,24,true);
 };
 toph.onclick=()=>spray(...center(toph),9,true);
 nautilus.onclick=()=>{
@@ -918,20 +918,20 @@ function frame(now){
  const chapter=castCamera(target,elapsed);
  // Keep the original deep-water swim between Experience and Contact,
  // with no second stop for the biography.
- depth=chapter+smooth(chapter-(lastScene-1));
+ depth=chapter;
  waterline(depth);
  if(diveArrow.classList.contains('submerged')!==(target>-.982))diveArrow.classList.toggle('submerged',target>-.982);
  if(dirty||oldDepth!==depth){
   oldDepth=depth;dirty=false;
   const i=Math.max(0,Math.round(chapter));
   document.body.classList.toggle('afloat',depth<-.53);
-  scenes.slice(1,5).forEach((scene,n)=>scene.classList.toggle('surfaced',abs(n+1-depth)<.34));
+  scenes.slice(1,6).forEach((scene,n)=>scene.classList.toggle('surfaced',abs(n+1-depth)<.34));
   if(i!==prevIndex){
    const deeper=$('#deeper');
    deeper.hidden=i===0||i===lastScene;
    if(i<lastScene){
     deeper.href='#'+scenes[i+1].id;
-    const title=['FashionForward','City Watch','ZARA','Experience','Contact'][i];
+    const title=['FashionForward','City Watch','ZARA','BiteFinder','Experience','Contact'][i];
     deeper.querySelector('span').textContent=title;
     deeper.setAttribute('aria-label','Dive to '+title);
    }

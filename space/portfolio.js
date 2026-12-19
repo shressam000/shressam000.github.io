@@ -85,7 +85,7 @@ function displayProject(index){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
   $('#art').href=data.href;
  }else if(!preview.hasAttribute('src'))preview.src='/space/origin/index.html';
- $('#next').textContent='Next · '+projects[(index+1)%3].title;
+ $('#next').textContent='Next · '+projects[(index+1)%projects.length].title;
 }
 
 // Gentle music box score. Audio starts only on request.

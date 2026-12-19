@@ -3,6 +3,7 @@
  ['#113867','#c6eeff','saturate(1.28)'],
  ['#392269','#f4dafa','hue-rotate(66deg) saturate(1.38)'],
  ['#151823','#fff6e4','grayscale(.98) sepia(.22) contrast(1.15)'],
+ ['#8d361f','#ffdf94','sepia(.72) saturate(2.7) hue-rotate(-29deg)'],
  ['#06485a','#b9ffe9','hue-rotate(-45deg) saturate(1.3)'],
  ['#6b2c20','#ffcf98','sepia(.77) saturate(1.96) hue-rotate(-18deg)']
  ];
@@ -20,7 +21,7 @@
  });
  const creatures=['/underwater/assets/pencil-fish.webp','/underwater/assets/coffee-octopus.webp'];
  all('.role button').forEach((b,i)=>{
-  b.insertAdjacentHTML('afterbegin',shell(i+3,'<img src="'+creatures[i]+'" alt="" width="328" height="328" draggable="false">'));
+  b.insertAdjacentHTML('afterbegin',shell(i+projects.length,'<img src="'+creatures[i]+'" alt="" width="328" height="328" draggable="false">'));
  });
 })();
 

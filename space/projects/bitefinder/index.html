@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-page="bitefinder" class="away">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061f42">
+<title>Samyak Shrestha — BiteFinder</title>
+<meta name="description" content="Explore projects by Samyak Shrestha, an Informatics student at the University of Washington in Seattle. Visit FashionForward Origin, City Watch, ZARA and BiteFinder.">
+<link rel="icon" href="/space/assets/mark.svg">
+<link rel="preload" href="/space/assets/fraunces.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/space/style.css?v=6f95106555">
+<link rel="stylesheet" href="/space/space.css?v=654676d466">
+<link rel="preload" href="/space/assets/wayfarer.webp" as="image">
+<script defer src="/space/projects.js?v=9d182ad2e7"></script>
+<script defer src="/space/portfolio.js?v=3bd33a40a6"></script>
+<script defer src="/space/models.js"></script>
+<script defer src="/space/flight.js?v=f4b59d10ee"></script>
+<script defer src="/space/comet.js"></script>
+<noscript>
+<style>
+.controls,.menu,.switch,.secret,.launch,.exit,#next,#stamp,#signals,#email,.orbits,.hint,#guide,#little-plane{display:none!important}
+.role p[hidden]{display:block!important}
+header nav{display:flex;position:static;transform:none;width:auto;gap:1em;background:none;border:none;padding:0;box-shadow:none}
+header nav a{font:inherit}
+@media(max-width:700px){
+ header{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ header nav{grid-column:span 2;grid-row:2;justify-content:space-between;background:#082344;padding-inline:8px}
+}
+.vista picture img{content:url(/space/assets/dusk.webp)}
+@media(max-aspect-ratio:699/1000){.vista picture img{content:url(/space/assets/portrait.webp)}}
+.float{overflow:hidden;width:min(18vw,230px)!important;border-radius:50%;background:url(/space/assets/project-colors.webp) center top/auto 300%;box-shadow:inset -12px -29px 30px #07153998}
+.project-link:nth-of-type(2) .float{background-position:center}
+.project-link:nth-of-type(3) .float{background-position:center bottom}
+</style>
+</noscript>
+</head>
+<body id="top">
+<a class="skip" href="#page">Skip to content</a>
+<header>
+<a data-go="top" href="/space/" class="brand" aria-label="Samyak Shrestha home"><img src="/space/assets/mark.svg" width="75" height="54" alt=""><span>Home</span></a>
+<nav id="nav" aria-label="Main"><a data-go="about" href="/space/about/">About</a><a data-go="work" href="/space/projects/">Projects</a><a data-go="experience" href="/space/experience/">Experience</a></nav>
+<div id="tools"></div>
+<a data-go="contact" href="/space/contact/" class="outline">Get in touch</a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="page" tabindex="-1">
+<section class="vista" aria-label="Introduction" hidden>
+<picture><source media="(max-aspect-ratio: 699/1000)" srcset="/space/assets/portrait-wind.webp"><img src="/space/assets/dusk-wind.webp" alt="A traveler and Toph, a black-and-white Maltipoo, look out over a seaside village as red fish swim through the stars around a ringed planet." fetchpriority="high"></picture>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="hello">
+<h1><span class="salute">Hi, I’m<br> Samyak</span><canvas width="630" height="390" aria-hidden="true"></canvas></h1>
+<a data-go="about" href="/space/about/" class="pill"><svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M19.5 8.5 16 16 8.5 19.5 12 12Z"/><path fill="currentColor" d="M12 12 19.5 8.5 16 16Z"/></svg>About me</a>
+</div>
+<button id="pilot" class="secret" aria-label="Fly to my projects" title="Fly to my projects" hidden></button>
+<button class="secret shower" aria-label="Start a meteor shower with sky fish" title="Start a meteor shower with sky fish"></button>
+<button class="secret dog" aria-label="Say hello to Toph" title="Say hello to Toph"><span role="status"></span></button>
+<div class="dock">
+<div class="place"><svg width="18" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 10c0 6-8 12-8 12S2 16 2 10a8 8 0 1 1 16 0Z"/><circle cx="10" cy="10" r="2.8"/></svg>Seattle, WA <span>·</span> <time id="clock">Pacific time</time></div>
+<div class="controls">
+<button id="sound" aria-label="Sound off" aria-pressed="false"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+<button hidden style="display:none" id="motion" aria-label="Pause animations" title="Pause animations"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/></svg></button>
+</div>
+</div>
+</section>
+
+<div class="universe" hidden>
+<div class="canopy" aria-hidden="true"><canvas id="cosmos"></canvas></div>
+<section id="work" class="atlas" tabindex="-1" aria-labelledby="work-name" hidden>
+<div class="work-top">
+<div><h2 id="work-name">Projects</h2><p id="guide">Drag to spin · Tap a planet to explore</p></div>
+<div class="switch" role="group" aria-label="Project view"><span class="slider" aria-hidden="true"></span>
+<button aria-pressed="true" data-view="planets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-28 12 12)"/></svg>Planets</button>
+<button aria-pressed="false" data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h15M7 12h15M7 19h15M2 5h1M2 12h1M2 19h1"/></svg>List</button>
+</div></div>
+<div class="planets" id="projects" aria-describedby="guide">
+<svg class="flight" viewBox="0 0 1000 390" preserveAspectRatio="none" aria-hidden="true">
+<path id="route" d="M125 222C250 211 230 87 375 95S515 235 625 213S780 96 875 95" stroke="#ffe0a7" fill="none" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="1.75"/>
+
+</svg>
+<a class="project-link" data-go="fashionforward-origin" href="/space/projects/fashionforward-origin/"><span class="float"><canvas class="orb" aria-hidden="true"></canvas></span><span class="caption"><strong>FashionForward Origin</strong><small>Product design · INFO&nbsp;380</small></span></a>
+<a class="project-link" data-go="city-watch" href="/space/projects/city-watch/"><span class="float"><canvas class="orb" aria-hidden="true"></canvas></span><span class="caption"><strong>City Watch</strong><small>Accessible design · UW&nbsp;Protothon</small></span></a>
+<a class="project-link" data-go="zara" href="/space/projects/zara/"><span class="float"><canvas class="orb" aria-hidden="true"></canvas></span><span class="caption"><strong>ZARA Website Redesign</strong><small>UX research · INFO 331</small></span></a>
+<a class="project-link" data-go="bitefinder" href="/space/projects/bitefinder/"><span class="float"><canvas class="orb" aria-hidden="true"></canvas></span><span class="caption"><strong>BiteFinder</strong><small>React · INFO 340</small></span></a>
+</div>
+
+<a class="onward" data-go="experience" href="/space/experience/">Fly to experience</a>
+</section>
+<section class="experience" id="experience" tabindex="-1" aria-labelledby="jobs" hidden>
+<h2 id="jobs">Experience</h2>
+<div class="observatory">
+<div class="orbits">
+<canvas id="worlds" aria-hidden="true"></canvas>
+<button class="world" aria-pressed="true" aria-label="Explore PROJXON" title="PROJXON"></button>
+<button class="world" aria-pressed="false" aria-label="Explore Himalayan Java Coffee" title="Himalayan Java Coffee"></button>
+</div>
+<p class="hint"><svg viewBox="0 0 34 19" width="34" height="19" aria-hidden="true"><path d="M8 6C-4 8 1 15 17 15S38 8 26 6m-4-3 3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle fill="currentColor" cx="17" cy="8" r="4"/></svg>Drag to spin · Tap a planet to explore</p>
+</div>
+<div class="roles">
+<div class="role">
+<h3><button aria-expanded="true" aria-controls="projxon"><img class="companion" src="/space/assets/design-rocket.webp" alt="" width="328" height="328" draggable="false"><span>PROJXON</span>
+<small>UI/UX Designer Intern</small><small class="dates"><time datetime="2026-06">June 2026</time>&nbsp;– <time datetime="2026-11">November 2026</time></small></button></h3>
+<p id="projxon">I worked with clients and developers to design and build websites based on business and user needs. My work involved creating interactive prototypes in Figma, improving website navigation, adapting layouts for mobile devices, and supporting front-end development. I also revised designs based on client feedback throughout the development process.</p>
+</div>
+<div class="role">
+<h3><button aria-expanded="false" aria-controls="java"><img class="companion" src="/space/assets/saturn-coffee.webp" alt="" width="328" height="328" draggable="false"><span>Himalayan Java Coffee</span>
+<small>Manager</small><small class="dates"><time datetime="2026-04">April 2026</time>&nbsp;– <time datetime="2026-09">September 2026</time></small></button></h3>
+<p id="java" hidden>I managed a team of four employees and oversaw the daily operations of a coffee shop. My responsibilities included managing inventory, coordinating staff schedules, reviewing sales, and handling customer concerns. Working in a fast-paced environment taught me how to make decisions under pressure, understand customer needs, and balance multiple responsibilities.</p>
+</div>
+<a class="onward" data-go="work" href="/space/projects/">Fly to my projects</a>
+</div>
+</section>
+</div>
+<section class="section about" id="about" aria-labelledby="bio-title" hidden>
+<div class="bio">
+<figure><div class="studio"><img src="/space/assets/studio.webp?v=4780ae9f18" loading="lazy" alt="A sketchbook, a toy plane and coffee by an open window overlooking Seattle at dusk."><div class="lamplight"></div><span class="steam" aria-hidden="true"><i></i><i></i><i></i></span><button id="little-plane" aria-label="Fly the toy plane to my projects" title="Fly to my projects"></button></div><figcaption>Seattle, Washington</figcaption></figure>
+<div><h2 id="bio-title">About Me</h2>
+<p>Hi, I’m Samyak! I’m an Informatics student at the University of Washington who wants to make technology and design accessible to everyone, regardless of their background or abilities.</p>
+<p>I enjoy exploring how people interact with technology and finding ways to make those experiences simpler and more inclusive.</p>
+<p>I believe good design isn’t just about how something looks, but how well it works for the people using it.</p>
+<a data-go="work" href="/space/projects/" class="pill"><svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M19.5 8.5 16 16 8.5 19.5 12 12Z"/><path fill="currentColor" d="M12 12 19.5 8.5 16 16Z"/></svg>Fly to my projects</a></div>
+</div>
+</section>
+<section id="contact" aria-labelledby="contact-title" hidden>
+<canvas id="signals" aria-hidden="true"></canvas>
+<div class="section"><h2 id="contact-title">Get in touch</h2>
+<div class="contact-row"><span id="address">shresthasamyak95@gmail.com</span>
+<div class="contact-actions"><button type="button" id="email" aria-label="Copy my email" aria-describedby="address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span id="copied" role="status">Copy my email</span></button>
+<a class="line-link" href="https://www.linkedin.com/in/samyak-s-7a0903246/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+<div class="end"><span>© 2026 Samyak Shrestha</span><a data-go="top" href="/space/">Fly home</a></div></div>
+</section>
+<div class="project-page">
+<section id="journal" aria-labelledby="project-name">
+<div class="journal-bar"><span class="script"><canvas id="stamp" aria-hidden="true"></canvas>Project journal</span><button class="exit" aria-label="Back to all projects">All projects</button></div>
+<noscript><a href="/space/projects/">All projects</a></noscript><article>
+<div class="visual">
+<div class="stage" hidden><div class="screen"><iframe id="preview" title="FashionForward Origin dashboard preview" loading="lazy" aria-hidden="true" tabindex="-1" inert></iframe></div><button class="launch hit" aria-label="Try FashionForward Origin"></button></div>
+<a id="art" href="/bitefinder-demo/" target="_blank" rel="noopener"><img alt="BiteFinder list demo" src="/bitefinder-demo/cover.svg"></a>
+</div>
+<div class="story"><div id="category">INFO 340 · React & Firebase</div><h2 id="project-name">BiteFinder</h2><p id="problem">BiteFinder is a Seattle restaurant app my team built for INFO 340. We wanted people to be able to save a place for date night without losing it in a long list of restaurants they wanted to try.</p><p id="solution">I built the list pages in React so people could create a list, give it a description, and see the restaurants they saved together. I connected the lists to Firebase so each person could come back to their own lists after signing in.</p>
+<div class="actions"><button class="launch pill" hidden>Try prototype</button><a id="primary" class="pill" target="_blank" rel="noopener" href="/bitefinder-demo/">Try the list demo</a><a id="secondary" hidden target="_blank" rel="noopener" class="line-link">Strategy PDF</a></div></div>
+</article>
+<div class="journal-bottom"><button class="exit">All projects</button><button id="next">Next project</button></div>
+</section>
+</div>
+</main>
+<canvas id="airspace" aria-hidden="true"></canvas>
+<div class="crossing" hidden>
+<div class="flight-message"><span id="destination" role="status"></span><small id="flight-hint">Move to steer · Tap the sky to roll</small></div><button id="skip-flight" class="outline">Skip flight</button>
+</div>
+<dialog id="demo" aria-label="FashionForward Origin prototype"><div class="bar"><span>FashionForward Origin</span><button type="button" class="line-link" id="close">Close</button></div><div id="mount"></div></dialog>
+</body></html>

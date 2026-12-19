@@ -438,10 +438,10 @@
  $('#little-plane').onclick=()=>startFlight('work');
  // Project worlds are lit spheres. The moons pass on both sides of the
  // globe; the same rings, longitude and tilt carry into a landing.
- const radius=(i,d)=>d*[.268,.312,.274][i];
+ const radius=(i,d)=>d*[.268,.312,.274,.29][i];
  const cards=projectLinks.map((a,i)=>{
    const canvas=a.querySelector('canvas');
-   return {canvas,g:canvas.getContext('2d'),turn:[.09,.42,.77][i],velocity:0,engaged:0,pointer:null};
+   return {canvas,g:canvas.getContext('2d'),turn:[.09,.42,.77,.22][i],velocity:0,engaged:0,pointer:null};
  });
  function satellite(c,x,y,r,color){
    c.save();c.translate(x,y);
@@ -450,8 +450,8 @@
    c.fillStyle=grad;c.beginPath();c.arc(0,0,r,0,tau);c.fill();c.restore();
  }
  function world(c,i,x,y,r,turn,t,hover=0){
-   const tilt=[-.423,-.2,.31][i]+.033*sin(.7*t+i)+.034*my;
-   const layers=i===1?[1.42,1.28]:i===0?[1.47]:[];
+   const tilt=[-.423,-.2,.31,-.55][i]+.033*sin(.7*t+i)+.034*my;
+   const layers=i===1?[1.42,1.28]:i===0?[1.47]:i===3?[1.43]:[];
    function moons(near){
      layers.forEach((a,k)=>{
        const phi=t*(.44+k*.24)+i*2.41+2.78*k+tau*turn;
@@ -464,7 +464,10 @@
      });
    }
    moons(false);
-   models.planet(c,i+2,x,y,r,turn,tilt,[.6,0,.95][i],t,hover);
+   c.save();
+   if(i===3)c.filter='hue-rotate(134deg) saturate(1.45)';
+   models.planet(c,i===3?2:i+2,x,y,r,turn,tilt,[.6,0,.95,.22][i],t,hover);
+   c.restore();
    moons(true);
    if(hover>.02&&r<width*.3){
      for(let k=0;k<3;k++){
