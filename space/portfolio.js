@@ -71,8 +71,7 @@ function displayProject(index){
  const data=projects[index];
  $('#category').textContent=data.category;
  $('#project-name').textContent=data.title;
- $('#problem').textContent=data.problem;
- $('#solution').textContent=data.solution;
+ for(const [section,copy] of Object.entries(data.report))$('#case-'+section).textContent=copy;
  $('#primary').href=data.href;
  $('#primary').textContent=data.label;
  $('#primary').className=index?'pill':'line-link';

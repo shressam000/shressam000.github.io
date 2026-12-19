@@ -165,3 +165,9 @@ header,footer{transition:opacity .32s}
  from{filter:drop-shadow(0 0 1.4px #ffda4fa8) drop-shadow(0 0 5px #ffab2359)}
  to{filter:drop-shadow(0 0 2.6px #ffda4feb) drop-shadow(0 0 9px #ffab239c)}
 }
+
+#journal .report{margin:1.25rem 0 1.6rem}
+#journal .report h3{font:600 .79rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#815322;margin:1.2rem 0 .28rem}
+#journal .report p{margin:0;line-height:1.52;max-width:62ch;text-wrap:pretty}
+@media(min-width:901px){#journal article{align-items:start}}
+@media(min-width:901px){#journal .visual{position:sticky;top:6rem;align-self:start}}

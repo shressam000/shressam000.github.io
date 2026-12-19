@@ -3,42 +3,58 @@ const projects = [
     "id": "fashionforward-origin",
     "category": "INFO 380 · Product design & prototyping · Team project",
     "title": "FashionForward Origin",
-    "problem": "A fashion retailer could wait up to 72 hours for a shipment update. Our team mapped out what staff needed to know, prioritized features, and planned sprints in Jira.",
-    "solution": "My role was to turn that plan into an interactive prototype. Staff can open a shipment, check its status, and confirm delivery from the same dashboard.",
     "href": "https://shressam000.github.io/fashionforward-origin/",
-    "label": "Open original"
+    "label": "Open original",
+    "report": {
+      "Situation": "Shipment updates could take up to 72 hours to reach a fashion retailer. Staff had to decide which deliveries needed attention with information that could already be out of date.",
+      "Task": "Our team needed to prioritize the most important steps in tracking a shipment. My role was to turn those decisions into a working prototype.",
+      "Action": "We compared what supply chain managers, analysts, and suppliers needed, then organized the work into Jira sprints. I built a dashboard that separates delayed shipments from deliveries still waiting for confirmation.",
+      "Result": "The prototype lets staff choose a shipment, check its status, and confirm delivery in one place."
+    }
   },
   {
     "id": "city-watch",
     "category": "UW Protothon · Accessible design · Solo project",
     "title": "City Watch",
-    "problem": "City Watch is a mobile app concept for reporting neighborhood problems like potholes and damaged sidewalks. The challenge at UW’s Protothon was to make the process easier for more people to use.",
-    "solution": "The redesigned flow cuts a report from five steps to three. Larger tap targets and clearer labels make it easier to see what to do next.",
     "src": "/space/assets/city-watch-cover.png",
     "alt": "City Watch presentation by Samyak Shrestha",
     "href": "https://www.figma.com/deck/uCtdWyMW5sbKem8Nsa4rK6",
-    "label": "View presentation"
+    "label": "View presentation",
+    "report": {
+      "Situation": "Reporting a neighborhood issue took five steps. On a phone, small controls and hard-to-read labels made it easy to miss what to do next.",
+      "Task": "For my solo project at UW’s Protothon, the goal was to make filing a report easier for people with different levels of comfort using a phone.",
+      "Action": "I reviewed the path from starting a report to submitting it, cut unnecessary steps, and made the remaining actions easier to spot with larger tap targets and clearer labels.",
+      "Result": "The redesigned flow takes three steps instead of five."
+    }
   },
   {
     "id": "zara",
     "category": "INFO 331 · Research & information architecture · Team project",
     "title": "ZARA Website Redesign",
-    "problem": "Our team explored how shoppers move from ZARA’s homepage to a specific product. The challenge was to make categories easier to browse while keeping the site’s visual identity.",
-    "solution": "We used personas and user flows to map how people shop, then reorganized the sitemap and sketched the new navigation in wireframes.",
     "src": "/space/assets/zara-cover.png",
     "alt": "ZARA website redesign presentation cover",
     "href": "/space/assets/zara-redesign.pdf",
     "label": "Presentation slides",
-    "more": "/space/assets/zara-strategy.pdf"
+    "more": "/space/assets/zara-strategy.pdf",
+    "report": {
+      "Situation": "ZARA’s website puts photography first. Our team explored how someone looking for a specific item could find it while browsing the collections.",
+      "Task": "The design challenge was to give shoppers a clearer route from the homepage to a product while keeping ZARA’s visual identity.",
+      "Action": "We created personas, mapped the paths shoppers might take, and used a sitemap to rethink how categories fit together. Wireframes let us work through where navigation should appear alongside product images.",
+      "Result": "The final proposal pairs a revised category structure with wireframes showing how shoppers move from a collection to a product page."
+    }
   },
   {
     "id": "bitefinder",
     "title": "BiteFinder",
     "category": "INFO 340 · Team project",
-    "problem": "Find your next favorite spot.",
-    "solution": "Discover great food around Seattle.",
     "href": "https://info340-react-project.web.app/",
-    "label": "Open BiteFinder"
+    "label": "Open BiteFinder",
+    "report": {
+      "Situation": "Finding a restaurant and remembering it for later are two parts of the same decision. A place that looks good today might be a better fit for a future date night.",
+      "Task": "Our team built BiteFinder to help people explore Seattle restaurants. My role was to build the list pages and keep each person’s saved lists tied to their account.",
+      "Action": "I built the list overview and detail pages in React, added a form for naming and describing lists, and connected the pages to Firebase. Guests get a sign-in prompt when they try to save.",
+      "Result": "Signed-in diners can create a list, open it to see saved restaurants, and return to it after refreshing the page."
+    }
   }
 ];
 if(typeof module!=='undefined')module.exports=projects;

@@ -430,3 +430,14 @@ figure{transition:transform .45s cubic-bezier(.16,.72,.23,1)}
 .planets .project-link:nth-of-type(4){padding-top:0}
 @media(min-width:701px){.planets .project-link{width:24.7%}.planets .caption strong{font-size:clamp(1rem,2vw,2.5rem)}}
 @media(max-width:700px){.planets .project-link:nth-of-type(4){flex-direction:row-reverse;text-align:right}}
+
+#journal .report{margin:1.25rem 0 1.6rem}
+#journal .report h3{font:600 .79rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#815322;margin:1.2rem 0 .28rem}
+#journal .report p{margin:0;line-height:1.52;max-width:62ch;text-wrap:pretty}
+@media(min-width:901px){#journal article{align-items:start}}
+@media(min-width:901px){#journal .visual{position:sticky;top:6rem;align-self:start}}
+
+#projects .summary{display:block;font-size:clamp(.91rem,1.1vw,1.06rem);font-weight:400;line-height:1.4;margin:.52rem auto 0;max-width:31ch;text-wrap:pretty}
+#projects.list .summary{max-width:60ch;margin-inline:0}
+#projects.list .project-link:after{content:'Explore project'}
+@media(max-width:700px){#projects .summary{font-size:.875rem}}
