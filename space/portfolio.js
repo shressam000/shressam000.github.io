@@ -80,11 +80,17 @@ function displayProject(index){
  if(data.more)$('#secondary').href=data.more;
  $('.stage').hidden=index!==0;
  $('.actions .launch').hidden=index!==0;
+ const live=data.id==='bitefinder';
+ const visual=$('.visual');
+ visual.hidden=false;
+ $('.story').style.gridColumn='';
+ visual.querySelector('.live-bite')?.remove();
+ if(live)visual.append(bitePreview(data.href));
  $('#art').hidden=!data.src;
  if(data.src){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
   $('#art').href=data.href;
- }else if(!preview.hasAttribute('src'))preview.src='/space/origin/index.html';
+ }else if(index===0&&!preview.hasAttribute('src'))preview.src='/space/origin/index.html';
  $('#next').textContent='Next · '+projects[(index+1)%projects.length].title;
 }
 

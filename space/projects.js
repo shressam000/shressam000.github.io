@@ -34,13 +34,22 @@ const projects = [
   {
     "id": "bitefinder",
     "title": "BiteFinder",
-    "category": "INFO 340 · React & Firebase · Team project",
-    "problem": "Our team built BiteFinder to help people discover Seattle restaurants and keep track of places they want to try. Separate lists make it easy to pull up a few ideas for a specific occasion.",
-    "solution": "My part was the list feature. The React pages let people name a list, describe it, and see their saved restaurants. Firebase keeps each person’s lists available when they sign back in.",
-    "src": "/bitefinder-demo/cover.svg",
-    "alt": "BiteFinder illustrated list preview",
+    "category": "INFO 340 · Team project",
+    "problem": "Find your next favorite spot.",
+    "solution": "Discover great food around Seattle.",
     "href": "https://info340-react-project.web.app/",
     "label": "Open BiteFinder"
   }
 ];
 if(typeof module!=='undefined')module.exports=projects;
+
+function bitePreview(url){
+ const a=document.createElement('a');
+ a.className='live-bite'; a.href=url; a.target='_blank'; a.rel='noopener';
+ a.setAttribute('aria-label','Open BiteFinder');
+ a.style.cssText='display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1.5;border-radius:6px';
+ const frame=document.createElement('iframe');
+ frame.src=url; frame.loading='lazy'; frame.title='BiteFinder'; frame.inert=true; frame.tabIndex=-1;
+ frame.style.cssText='position:absolute;inset:0;width:250%;height:250%;border:0;transform-origin:top left;transform:scale(.4);pointer-events:none';
+ a.append(frame);return a;
+}

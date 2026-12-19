@@ -15,7 +15,11 @@
  const original=section.querySelector('a'),link=original.cloneNode(false);
  link.className='relic';link.setAttribute('aria-label','Open '+projects[i].title+' preview');
  const src=i?projects[i].src:'/underwater/assets/shipments.svg';
- link.innerHTML=shell(i,'<img alt="" src="'+src+'">');
+ link.innerHTML=shell(i,src?'<img alt="" src="'+src+'">':'');
+ if(!src){
+  const frame=bitePreview(projects[i].href).firstElementChild;
+  link.querySelector('.gem').append(frame);
+ }
  link.onclick=original.onclick;
  section.append(link);
  });

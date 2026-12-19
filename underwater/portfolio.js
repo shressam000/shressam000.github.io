@@ -68,6 +68,12 @@ function displayProject(index){
  if(data.more)$('#secondary').href=data.more;
  $('.stage').hidden=index!==0;
  $('.actions .launch').hidden=index!==0;
+ const live=data.id==='bitefinder';
+ const visual=$('.visual');
+ visual.hidden=false;
+ $('.story').style.gridColumn='';
+ visual.querySelector('.live-bite')?.remove();
+ if(live)visual.append(bitePreview(data.href));
  $('#art').hidden=!data.src;
  if(data.src){
   $('#art img').src=data.src; $('#art img').alt=data.alt;
