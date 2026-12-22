@@ -44,8 +44,8 @@ const projects = [
     "href": "https://info340-react-project.web.app/",
     "label": "Open BiteFinder",
     "paragraphs": [
-      "Built the saved lists feature for BiteFinder so Seattle diners could keep track of restaurants they wanted to try. Created the list overview, detail pages, and a form for naming and describing lists in React.",
-      "Used AI to explore ways to solve development problems, then reviewed and revised its suggestions before deciding what to implement. Connected each list to a diner’s account through Firebase so saved restaurants remain available after a page refresh."
+      "Built the saved lists feature for BiteFinder, a Seattle restaurant app. Diners needed a way to rename a list without leaving the page they were on. Used AI to compare approaches, then chose to let diners edit the name directly on both the overview and detail pages.",
+      "Created a reusable React component with accessible labels, input validation, error messages, and Save and Cancel options. Set up Firebase to update only the list name, keeping saved restaurants and other details intact."
     ]
   }
 ];
