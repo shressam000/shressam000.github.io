@@ -59,7 +59,11 @@ function displayProject(index){
  const data=projects[index];
  $('#category').textContent=data.category;
  $('#project-name').textContent=data.title;
- for(const [section,copy] of Object.entries(data.report))$('#case-'+section).textContent=copy;
+ $('.report').replaceChildren(...data.paragraphs.map(copy=>{
+  const paragraph=document.createElement('p');
+  paragraph.textContent=copy;
+  return paragraph;
+ }));
  $('#primary').href=data.href;
  $('#primary').textContent=data.label;
  $('#primary').className=index?'pill':'line-link';
